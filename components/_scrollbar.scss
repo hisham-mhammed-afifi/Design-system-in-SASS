@@ -1,0 +1,100 @@
+// ==========================================================================
+// Scrollbar Component
+// ==========================================================================
+
+// ==========================================================================
+// Custom Scrollbar Styles
+// ==========================================================================
+
+.custom-scrollbar {
+  @include custom-scrollbar(
+    $width: 8px,
+    $track-color: transparent,
+    $thumb-color: rgba($color-neutral-20, 0.2)
+  );
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba($color-neutral-20, 0.1);
+  }
+
+  &::-webkit-scrollbar-thumb:active {
+    background-color: rgba($color-neutral-20, 0.3);
+  }
+}
+
+// ==========================================================================
+// Scrollbar Variants
+// ==========================================================================
+
+.scrollbar-thin {
+  @include custom-scrollbar(
+    $width: 4px,
+    $track-color: transparent,
+    $thumb-color: rgba($color-neutral-20, 0.2)
+  );
+}
+
+.scrollbar-thick {
+  @include custom-scrollbar(
+    $width: 12px,
+    $track-color: $color-neutral-96,
+    $thumb-color: rgba($color-neutral-20, 0.2)
+  );
+}
+
+.scrollbar-primary {
+  @include custom-scrollbar(
+    $width: 8px,
+    $track-color: transparent,
+    $thumb-color: rgba($color-primary-500, 0.3)
+  );
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba($color-primary-500, 0.5);
+  }
+}
+
+// ==========================================================================
+// Hide Scrollbar (but keep functionality)
+// ==========================================================================
+
+.scrollbar-hidden {
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE and Edge
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari, Opera
+  }
+}
+
+// ==========================================================================
+// Global Scrollbar Styling (Optional)
+// ==========================================================================
+
+// Uncomment to apply custom scrollbar globally
+// ::-webkit-scrollbar {
+//   width: 8px;
+//   height: 8px;
+// }
+
+// ::-webkit-scrollbar-track {
+//   background: transparent;
+// }
+
+// ::-webkit-scrollbar-thumb {
+//   background: rgba($color-neutral-20, 0.2);
+//   border-radius: $radius-md;
+
+//   &:hover {
+//     background: rgba($color-neutral-20, 0.1);
+//   }
+
+//   &:active {
+//     background: rgba($color-neutral-20, 0.3);
+//   }
+// }
+
+// * {
+//   scrollbar-width: thin;
+//   scrollbar-color: rgba($color-neutral-20, 0.2) transparent;
+// }

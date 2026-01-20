@@ -1,0 +1,270 @@
+// ==========================================================================
+// Sidebar Layout
+// ==========================================================================
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  height: 100vh;
+  background-color: $color-neutral-100;
+  border-right: $stroke-2xs solid $color-neutral-90;
+  overflow-y: auto;
+  @include custom-scrollbar();
+
+  &__header {
+    padding: $spacing-xl;
+    border-bottom: $stroke-2xs solid $color-neutral-94;
+  }
+
+  &__content {
+    flex: 1;
+    padding: $spacing-md;
+  }
+
+  &__footer {
+    padding: $spacing-xl;
+    border-top: $stroke-2xs solid $color-neutral-94;
+  }
+}
+
+// ==========================================================================
+// Sidebar Navigation
+// ==========================================================================
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+
+  &__item {
+    @include transition(all);
+
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-md;
+    font-size: 0.875rem;
+    font-weight: $font-weight-medium;
+    color: $color-neutral-2;
+    text-decoration: none;
+    border-radius: $radius-sm;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-neutral-94;
+    }
+
+    &--active,
+    &.active {
+      background-color: $color-primary-50;
+      color: $color-primary-700;
+
+      &:hover {
+        background-color: $color-primary-100;
+      }
+    }
+
+    &--disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &__label {
+    flex: 1;
+  }
+
+  &__badge {
+    padding: 0.125rem $spacing-xs;
+    font-size: 0.75rem;
+    font-weight: $font-weight-medium;
+    background-color: $color-neutral-94;
+    border-radius: $radius-circular;
+  }
+}
+
+// ==========================================================================
+// Sidebar Sub-Items
+// ==========================================================================
+
+.sidebar-nav__sub-item {
+  @include transition(all);
+
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-2xs $spacing-md;
+  padding-left: $spacing-4xl;
+  font-size: 0.8125rem;
+  font-weight: $font-weight-regular;
+  color: $color-neutral-20;
+  text-decoration: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-neutral-94;
+  }
+
+  &--active,
+  &.active {
+    background-color: $color-primary-50;
+    color: $color-primary-700;
+    font-weight: $font-weight-medium;
+
+    &:hover {
+      background-color: $color-primary-100;
+    }
+  }
+}
+
+// ==========================================================================
+// Sidebar Group
+// ==========================================================================
+
+.sidebar-group {
+  margin-bottom: $spacing-xl;
+
+  &__title {
+    padding: $spacing-xs $spacing-md;
+    margin-bottom: $spacing-2xs;
+    font-size: 0.75rem;
+    font-weight: $font-weight-semibold;
+    color: $color-neutral-40;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2xs;
+  }
+}
+
+// ==========================================================================
+// Sidebar Collapse/Expand
+// ==========================================================================
+
+.sidebar--collapsed {
+  width: 64px;
+
+  .sidebar-nav__label,
+  .sidebar-nav__badge,
+  .sidebar-group__title,
+  .sidebar-nav__sub-item {
+    display: none;
+  }
+
+  .sidebar__header,
+  .sidebar__footer {
+    padding: $spacing-md;
+  }
+
+  .sidebar-nav__item {
+    justify-content: center;
+    padding: $spacing-sm;
+  }
+}
+
+// ==========================================================================
+// Sidebar Responsive
+// ==========================================================================
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: $z-index-fixed;
+    transform: translateX(-100%);
+    transition: transform $transition-base;
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba($color-neutral-2, 0.5);
+    z-index: $z-index-modal-backdrop;
+    display: none;
+
+    &--visible {
+      display: block;
+    }
+  }
+}
+
+// ==========================================================================
+// Sidebar Variants
+// ==========================================================================
+
+.sidebar--dark {
+  background-color: $color-neutral-10;
+  border-right-color: $color-neutral-16;
+
+  .sidebar__header,
+  .sidebar__footer {
+    border-color: $color-neutral-16;
+  }
+
+  .sidebar-nav__item {
+    color: $color-neutral-90;
+
+    &:hover {
+      background-color: $color-neutral-16;
+    }
+
+    &--active,
+    &.active {
+      background-color: $color-primary-900;
+      color: $color-primary-200;
+
+      &:hover {
+        background-color: $color-primary-800;
+      }
+    }
+  }
+
+  .sidebar-nav__sub-item {
+    color: $color-neutral-80;
+
+    &:hover {
+      background-color: $color-neutral-16;
+    }
+
+    &--active,
+    &.active {
+      background-color: $color-primary-900;
+      color: $color-primary-200;
+
+      &:hover {
+        background-color: $color-primary-800;
+      }
+    }
+  }
+
+  .sidebar-group__title {
+    color: $color-neutral-60;
+  }
+}

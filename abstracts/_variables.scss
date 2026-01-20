@@ -1,0 +1,265 @@
+// ==========================================================================
+// Global Design Tokens - Variables
+// ==========================================================================
+
+// ==========================================================================
+// Color Tokens
+// ==========================================================================
+
+// Base Colors
+$color-base-white: #ffffff;
+$color-base-black: #000000;
+
+// Primary Colors
+$color-primary-25: #f5f5ff;
+$color-primary-50: #e8e8ff;
+$color-primary-100: #d9d9ff;
+$color-primary-200: #b4b4ff;
+$color-primary-300: #8e8eff;
+$color-primary-400: #6969ff;
+$color-primary-500: #4343ff;
+$color-primary-600: #3c3ce5;
+$color-primary-700: #3636cc;
+$color-primary-800: #0002a0;
+$color-primary-900: #1b1b66;
+$color-primary-950: #111140;
+$color-primary-1000: #0a0a26;
+
+// Secondary Colors
+$color-secondary-25: #f2fdf9;
+$color-secondary-50: #e0fcf1;
+$color-secondary-100: #ccfae8;
+$color-secondary-200: #99f5d1;
+$color-secondary-300: #67f0bb;
+$color-secondary-400: #34eba4;
+$color-secondary-500: #01e68d;
+$color-secondary-600: #01cf7f;
+$color-secondary-700: #01b871;
+$color-secondary-800: #01955c;
+$color-secondary-900: #007e4e;
+$color-secondary-950: #00673f;
+$color-secondary-1000: #002215;
+
+// Error Colors
+$color-error-25: #fff5f5;
+$color-error-50: #ffebeb;
+$color-error-100: #fed7d7;
+$color-error-200: #feafaf;
+$color-error-300: #fd8686;
+$color-error-400: #fd5e5e;
+$color-error-500: #fc3636;
+$color-error-600: #e33131;
+$color-error-700: #ca2b2b;
+$color-error-800: #a42323;
+$color-error-900: #651616;
+$color-error-950: #3f0d0d;
+$color-error-1000: #260808;
+
+// Success Colors
+$color-success-25: #f3fbf7;
+$color-success-50: #e2f6ed;
+$color-success-100: #d0f1e1;
+$color-success-200: #a0e2c3;
+$color-success-300: #71d4a6;
+$color-success-400: #41c588;
+$color-success-500: #12b76a;
+$color-success-600: #10a55f;
+$color-success-700: #0e9255;
+$color-success-800: #0c7745;
+$color-success-900: #07492a;
+$color-success-950: #042e1a;
+$color-success-1000: #031b10;
+
+// Warning Colors
+$color-warning-25: #fdf9f3;
+$color-warning-50: #fcf1e3;
+$color-warning-100: #fae8d1;
+$color-warning-200: #f5d1a2;
+$color-warning-300: #f0ba74;
+$color-warning-400: #eba345;
+$color-warning-500: #e58c17;
+$color-warning-600: #cf7e15;
+$color-warning-700: #b87012;
+$color-warning-800: #955b0f;
+$color-warning-900: #5c3809;
+$color-warning-950: #392306;
+$color-warning-1000: #221503;
+
+// Neutral Colors
+$color-neutral-2: #030315;
+$color-neutral-4: #08081e;
+$color-neutral-6: #0d0d22;
+$color-neutral-8: #121227;
+$color-neutral-10: #18182c;
+$color-neutral-12: #1d1d31;
+$color-neutral-14: #222236;
+$color-neutral-16: #27273b;
+$color-neutral-18: #2c2c3f;
+$color-neutral-20: #313144;
+$color-neutral-22: #363649;
+$color-neutral-24: #3b3b4d;
+$color-neutral-26: #404052;
+$color-neutral-28: #454556;
+$color-neutral-30: #4b4b5c;
+$color-neutral-32: #505061;
+$color-neutral-34: #555565;
+$color-neutral-36: #5a5a6a;
+$color-neutral-38: #5f5f6f;
+$color-neutral-40: #646474;
+$color-neutral-42: #696978;
+$color-neutral-44: #6e6e7d;
+$color-neutral-46: #737381;
+$color-neutral-48: #787886;
+$color-neutral-50: #7e7e8c;
+$color-neutral-52: #838391;
+$color-neutral-54: #888896;
+$color-neutral-56: #8e8e9b;
+$color-neutral-58: #9393a0;
+$color-neutral-60: #9898a4;
+$color-neutral-62: #9d9da9;
+$color-neutral-64: #a2a2ae;
+$color-neutral-66: #a7a7b2;
+$color-neutral-68: #acacb7;
+$color-neutral-70: #b2b2bc;
+$color-neutral-72: #b7b7c2;
+$color-neutral-74: #bcbcc6;
+$color-neutral-76: #c1c1cb;
+$color-neutral-78: #c6c6cf;
+$color-neutral-80: #cbcbd4;
+$color-neutral-82: #d0d0d8;
+$color-neutral-84: #d5d5dc;
+$color-neutral-86: #dadae0;
+$color-neutral-88: #dfdfe4;
+$color-neutral-90: #e6e6e9;
+$color-neutral-92: #ebebee;
+$color-neutral-94: #f0f0f2;
+$color-neutral-96: #f5f5f7;
+$color-neutral-98: #fafafb;
+$color-neutral-100: #ffffff;
+
+// ==========================================================================
+// Spacing Tokens
+// ==========================================================================
+
+$spacing-none: 0rem;
+$spacing-3xs: 0.125rem;    // 2px
+$spacing-2xs: 0.25rem;     // 4px
+$spacing-2xs-nudge: 0.375rem;
+$spacing-xs: 0.5rem;       // 8px
+$spacing-xs-nudge: 0.625rem;
+$spacing-sm: 0.75rem;      // 12px
+$spacing-sm-nudge: 0.875rem;
+$spacing-md: 1rem;         // 16px
+$spacing-xl: 1.25rem;      // 20px
+$spacing-2xl: 1.5rem;      // 24px
+$spacing-3xl: 1.75rem;     // 28px
+$spacing-4xl: 2rem;        // 32px
+
+// ==========================================================================
+// Corner Radius Tokens
+// ==========================================================================
+
+$radius-sharp: 0rem;
+$radius-3xs: 0.125rem;     // 2px
+$radius-2xs: 0.25rem;      // 4px
+$radius-2xs-nudge: 0.375rem;
+$radius-xs: 0.5rem;        // 8px
+$radius-xs-nudge: 0.625rem;
+$radius-sm: 0.75rem;       // 12px
+$radius-md: 1rem;          // 16px
+$radius-xl: 1.25rem;       // 20px
+$radius-2xl: 1.5rem;       // 24px
+$radius-3xl: 2rem;         // 32px
+$radius-circular: 8rem;    // 128px
+
+// ==========================================================================
+// Stroke/Border Width Tokens
+// ==========================================================================
+
+$stroke-sharp: 0rem;
+$stroke-3xs: 0.03125rem;   // 0.5px
+$stroke-2xs: 0.0625rem;    // 1px
+$stroke-xs: 0.078125rem;   // 1.25px
+$stroke-sm: 0.09375rem;    // 1.5px
+$stroke-md: 0.109375rem;   // 1.75px
+$stroke-lg: 0.125rem;      // 2px
+$stroke-xl: 0.15625rem;    // 2.5px
+$stroke-2xl: 0.1875rem;    // 3px
+$stroke-3xl: 0.25rem;      // 4px
+
+// ==========================================================================
+// Sizing Tokens
+// ==========================================================================
+
+$size-none: 0rem;
+$size-3xs: 0.125rem;       // 2px
+$size-2xs: 0.25rem;        // 4px
+$size-2xs-nudge: 0.375rem;
+$size-xs: 0.5rem;          // 8px
+$size-xs-nudge: 0.625rem;
+$size-sm: 0.75rem;         // 12px
+$size-sm-nudge: 0.875rem;
+$size-md: 1rem;            // 16px
+$size-xl: 1.25rem;         // 20px
+$size-2xl: 1.5rem;         // 24px
+$size-3xl: 1.75rem;        // 28px
+$size-4xl: 2rem;           // 32px
+
+// ==========================================================================
+// Layout Tokens
+// ==========================================================================
+
+// Dashboard Layout
+$layout-dashboard-count: 0.75rem;
+$layout-dashboard-margin: 1.5rem;
+$layout-dashboard-gutter: 1rem;
+
+// Desktop Layout
+$layout-desktop-count: 0.75rem;
+$layout-desktop-margin: 10.3125rem;
+$layout-desktop-gutter: 1.5rem;
+
+// ==========================================================================
+// Breakpoint Tokens
+// ==========================================================================
+
+$breakpoint-screen-width: 1440px;
+$breakpoint-screen-height: 900px;
+$breakpoint-screen-min-width: 1366px;
+$breakpoint-screen-min-height: 768px;
+$breakpoint-screen-max-width: 1920px;
+$breakpoint-screen-max-height: 1080px;
+
+// ==========================================================================
+// Typography Tokens (from Type Primitives)
+// ==========================================================================
+
+// Font Families
+$font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-code: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+
+// Font Weights
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// ==========================================================================
+// Z-Index Scale
+// ==========================================================================
+
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+
+// ==========================================================================
+// Transition Tokens
+// ==========================================================================
+
+$transition-fast: 150ms ease-in-out;
+$transition-base: 250ms ease-in-out;
+$transition-slow: 350ms ease-in-out;

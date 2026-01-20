@@ -1,0 +1,313 @@
+// ==========================================================================
+// Input Components
+// ==========================================================================
+
+// ==========================================================================
+// Base Input Styles
+// ==========================================================================
+
+.input,
+.textarea,
+.select {
+  @include transition(all);
+
+  display: block;
+  width: 100%;
+  padding: $spacing-xs $spacing-md;
+  font-family: $font-family-primary;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  line-height: 1.5;
+  color: $color-neutral-2;
+  background-color: $color-base-white;
+  border: $stroke-2xs solid $color-neutral-90;
+  border-radius: $radius-sm;
+  appearance: none;
+
+  &::placeholder {
+    color: $color-neutral-60;
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled):not(:focus) {
+    background-color: $color-neutral-96;
+    border-color: $color-neutral-82;
+  }
+
+  &:focus {
+    background-color: $color-neutral-98;
+    border-color: $color-primary-600;
+    outline: none;
+  }
+
+  &:disabled {
+    background-color: $color-neutral-88;
+    border-color: $color-neutral-84;
+    color: $color-neutral-60;
+    cursor: not-allowed;
+  }
+
+  &.error,
+  &.is-invalid {
+    border-color: $color-error-500;
+
+    &:focus {
+      border-color: $color-error-500;
+    }
+  }
+}
+
+// ==========================================================================
+// Textarea
+// ==========================================================================
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+// ==========================================================================
+// Select
+// ==========================================================================
+
+.select {
+  padding-right: $spacing-2xl;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23646474' d='M4.427 5.927l3.396 3.396a.25.25 0 00.354 0l3.396-3.396A.25.25 0 0011.396 5.5H4.604a.25.25 0 00-.177.427z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $spacing-md center;
+  background-size: 16px 16px;
+
+  &::-ms-expand {
+    display: none;
+  }
+
+  option {
+    &:hover {
+      background-color: $color-primary-50;
+    }
+
+    &:checked,
+    &:active {
+      background-color: $color-primary-50;
+      color: $color-primary-700;
+    }
+
+    &:disabled {
+      background-color: $color-neutral-88;
+      color: $color-neutral-60;
+    }
+  }
+}
+
+// ==========================================================================
+// Input Sizes
+// ==========================================================================
+
+.input-sm,
+.textarea-sm,
+.select-sm {
+  padding: $spacing-2xs $spacing-sm;
+  font-size: 0.8125rem;
+  border-radius: $radius-xs;
+}
+
+.input-md,
+.textarea-md,
+.select-md {
+  padding: $spacing-xs $spacing-md;
+  font-size: 0.875rem;
+  border-radius: $radius-sm;
+}
+
+.input-lg,
+.textarea-lg,
+.select-lg {
+  padding: $spacing-sm $spacing-xl;
+  font-size: 1rem;
+  border-radius: $radius-md;
+}
+
+// ==========================================================================
+// Form Group
+// ==========================================================================
+
+.form-group {
+  margin-bottom: $spacing-xl;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+  color: $color-neutral-2;
+}
+
+.form-hint {
+  display: block;
+  margin-top: $spacing-2xs;
+  font-size: 0.75rem;
+  color: $color-neutral-40;
+}
+
+.form-error {
+  display: block;
+  margin-top: $spacing-2xs;
+  font-size: 0.75rem;
+  color: $color-error-700;
+}
+
+// ==========================================================================
+// Input Group (with prefix/suffix)
+// ==========================================================================
+
+.input-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 100%;
+
+  > .input,
+  > .select {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+  }
+}
+
+.input-prefix,
+.input-suffix {
+  display: flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-md;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  color: $color-neutral-40;
+  text-align: center;
+  white-space: nowrap;
+  background-color: $color-neutral-96;
+  border: $stroke-2xs solid $color-neutral-90;
+}
+
+.input-prefix {
+  border-right: 0;
+  border-top-left-radius: $radius-sm;
+  border-bottom-left-radius: $radius-sm;
+
+  + .input,
+  + .select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
+.input-suffix {
+  border-left: 0;
+  border-top-right-radius: $radius-sm;
+  border-bottom-right-radius: $radius-sm;
+}
+
+.input-group > .input:not(:last-child),
+.input-group > .select:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+// ==========================================================================
+// Search Input
+// ==========================================================================
+
+.input-search {
+  padding-left: $spacing-2xl;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M7.333 12.667A5.333 5.333 0 107.333 2a5.333 5.333 0 000 10.667zM14 14l-2.9-2.9' stroke='%23646474' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left $spacing-md center;
+  background-size: 16px 16px;
+}
+
+// ==========================================================================
+// Input with Icon
+// ==========================================================================
+
+.input-with-icon {
+  position: relative;
+
+  .input-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: $color-neutral-60;
+
+    &.input-icon-left {
+      left: $spacing-md;
+    }
+
+    &.input-icon-right {
+      right: $spacing-md;
+    }
+  }
+
+  .input {
+    &.has-icon-left {
+      padding-left: $spacing-2xl;
+    }
+
+    &.has-icon-right {
+      padding-right: $spacing-2xl;
+    }
+  }
+}
+
+// ==========================================================================
+// Floating Label
+// ==========================================================================
+
+.form-floating {
+  position: relative;
+
+  > .input,
+  > .textarea,
+  > .select {
+    height: calc(3.5rem + 2px);
+    padding: $spacing-md $spacing-md $spacing-2xs;
+
+    &::placeholder {
+      color: transparent;
+    }
+
+    &:focus,
+    &:not(:placeholder-shown) {
+      padding-top: $spacing-xl;
+      padding-bottom: $spacing-xs;
+    }
+  }
+
+  > label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding: $spacing-md;
+    pointer-events: none;
+    border: $stroke-2xs solid transparent;
+    transform-origin: 0 0;
+    transition: opacity $transition-fast, transform $transition-fast;
+  }
+
+  > .input:focus ~ label,
+  > .input:not(:placeholder-shown) ~ label,
+  > .textarea:focus ~ label,
+  > .textarea:not(:placeholder-shown) ~ label,
+  > .select:focus ~ label,
+  > .select:not(:placeholder-shown) ~ label {
+    opacity: 0.65;
+    transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+  }
+}

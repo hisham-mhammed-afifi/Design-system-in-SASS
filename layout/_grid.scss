@@ -1,0 +1,210 @@
+// ==========================================================================
+// Grid Layout System
+// ==========================================================================
+
+// ==========================================================================
+// Container
+// ==========================================================================
+
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: $spacing-md;
+  padding-left: $spacing-md;
+
+  @include respond-to('small') {
+    max-width: $breakpoint-screen-min-width;
+    padding-right: $spacing-xl;
+    padding-left: $spacing-xl;
+  }
+
+  @include respond-to('medium') {
+    max-width: $breakpoint-screen-width;
+    padding-right: $spacing-2xl;
+    padding-left: $spacing-2xl;
+  }
+
+  @include respond-to('large') {
+    max-width: $breakpoint-screen-max-width;
+    padding-right: $layout-desktop-margin;
+    padding-left: $layout-desktop-margin;
+  }
+}
+
+.container-fluid {
+  width: 100%;
+  padding-right: $spacing-md;
+  padding-left: $spacing-md;
+}
+
+// ==========================================================================
+// Grid System
+// ==========================================================================
+
+.grid {
+  display: grid;
+  gap: $spacing-xl;
+  width: 100%;
+}
+
+// Grid columns
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.grid-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.grid-cols-11 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+
+// Column span
+.col-span-1 { grid-column: span 1 / span 1; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.col-span-3 { grid-column: span 3 / span 3; }
+.col-span-4 { grid-column: span 4 / span 4; }
+.col-span-5 { grid-column: span 5 / span 5; }
+.col-span-6 { grid-column: span 6 / span 6; }
+.col-span-7 { grid-column: span 7 / span 7; }
+.col-span-8 { grid-column: span 8 / span 8; }
+.col-span-9 { grid-column: span 9 / span 9; }
+.col-span-10 { grid-column: span 10 / span 10; }
+.col-span-11 { grid-column: span 11 / span 11; }
+.col-span-12 { grid-column: span 12 / span 12; }
+.col-span-full { grid-column: 1 / -1; }
+
+// Gap utilities
+.gap-0 { gap: 0; }
+.gap-xs { gap: $spacing-xs; }
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-xl; }
+.gap-xl { gap: $spacing-2xl; }
+.gap-2xl { gap: $spacing-3xl; }
+
+// ==========================================================================
+// Flexbox Grid Alternative
+// ==========================================================================
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -$spacing-md;
+  margin-left: -$spacing-md;
+}
+
+.col {
+  flex: 1 0 0%;
+  padding-right: $spacing-md;
+  padding-left: $spacing-md;
+}
+
+// Column widths
+.col-1 { flex: 0 0 auto; width: 8.33333333%; }
+.col-2 { flex: 0 0 auto; width: 16.66666667%; }
+.col-3 { flex: 0 0 auto; width: 25%; }
+.col-4 { flex: 0 0 auto; width: 33.33333333%; }
+.col-5 { flex: 0 0 auto; width: 41.66666667%; }
+.col-6 { flex: 0 0 auto; width: 50%; }
+.col-7 { flex: 0 0 auto; width: 58.33333333%; }
+.col-8 { flex: 0 0 auto; width: 66.66666667%; }
+.col-9 { flex: 0 0 auto; width: 75%; }
+.col-10 { flex: 0 0 auto; width: 83.33333333%; }
+.col-11 { flex: 0 0 auto; width: 91.66666667%; }
+.col-12 { flex: 0 0 auto; width: 100%; }
+
+// ==========================================================================
+// Layout Grid (12-column system from design tokens)
+// ==========================================================================
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: $layout-dashboard-gutter;
+  margin: 0 $layout-dashboard-margin;
+
+  @include respond-to('medium') {
+    gap: $layout-desktop-gutter;
+    margin: 0 $layout-desktop-margin;
+  }
+}
+
+// Wide grid specific columns based on token specifications
+.layout-wide {
+  &__col-1 {
+    grid-column: span 12;
+    max-width: 1120px;
+    min-width: 1046px;
+  }
+
+  &__col-2 {
+    grid-column: span 6;
+    max-width: 788px;
+    min-width: 511px;
+  }
+
+  &__col-3 {
+    grid-column: span 4;
+    max-width: 517.33px;
+    min-width: 332.67px;
+  }
+
+  &__col-4 {
+    grid-column: span 3;
+    max-width: 382px;
+    min-width: 243.5px;
+  }
+
+  &__col-6 {
+    grid-column: span 2;
+    max-width: 246.67px;
+    min-width: 154.33px;
+  }
+
+  &__col-8 {
+    grid-column: span 8;
+    max-width: 1058.67px;
+    min-width: 689.33px;
+  }
+
+  &__col-12 {
+    grid-column: span 1;
+    max-width: 111.33px;
+    min-width: 65.17px;
+  }
+}
+
+// ==========================================================================
+// Responsive Grid Modifiers
+// ==========================================================================
+
+@include respond-to('small') {
+  .sm\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+@include respond-to('medium') {
+  .md\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .md\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+@include respond-to('large') {
+  .lg\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}

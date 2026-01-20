@@ -1,0 +1,143 @@
+// ==========================================================================
+// Light Theme
+// ==========================================================================
+
+[data-theme='light'],
+.theme-light {
+  // ==========================================================================
+  // Content Colors
+  // ==========================================================================
+
+  --color-content-primary: #{$color-neutral-2};
+  --color-content-secondary: #{$color-neutral-20};
+  --color-content-tertiary: #{$color-neutral-40};
+  --color-content-quaternary: #{$color-neutral-60};
+  --color-content-disabled: #{$color-neutral-74};
+
+  --color-content-inverted-primary: #{$color-neutral-98};
+  --color-content-inverted-secondary: #{$color-neutral-90};
+  --color-content-inverted-tertiary: #{$color-neutral-60};
+  --color-content-inverted-quaternary: #{$color-neutral-40};
+  --color-content-inverted-disabled: #{$color-neutral-20};
+
+  // ==========================================================================
+  // Background Colors
+  // ==========================================================================
+
+  --color-bg-primary: #{$color-base-white};
+  --color-bg-secondary: #{$color-neutral-98};
+  --color-bg-tertiary: #{$color-neutral-96};
+  --color-bg-quaternary: #{$color-neutral-94};
+  --color-bg-quinary: #{$color-neutral-92};
+
+  // Brand backgrounds
+  --color-bg-primary-default: #{$color-primary-600};
+  --color-bg-primary-hover: #{$color-primary-450};
+  --color-bg-primary-tint: #{$color-primary-50};
+  --color-bg-primary-tint-hover: #{$color-primary-25};
+
+  --color-bg-secondary-default: #{$color-secondary-600};
+  --color-bg-secondary-hover: #{$color-secondary-450};
+
+  --color-bg-success-default: #{$color-success-600};
+  --color-bg-success-hover: #{$color-success-450};
+  --color-bg-success-tint: #{$color-success-50};
+
+  --color-bg-error-default: #{$color-error-600};
+  --color-bg-error-hover: #{$color-error-450};
+  --color-bg-error-tint: #{$color-error-50};
+
+  --color-bg-warning-default: #{$color-warning-600};
+  --color-bg-warning-hover: #{$color-warning-450};
+  --color-bg-warning-tint: #{$color-warning-50};
+
+  // ==========================================================================
+  // Border Colors
+  // ==========================================================================
+
+  --color-border-primary: #{$color-neutral-94};
+  --color-border-secondary: #{$color-neutral-90};
+  --color-border-tertiary: #{$color-neutral-86};
+  --color-border-quaternary: #{$color-neutral-80};
+  --color-border-quinary: #{$color-neutral-74};
+
+  --color-border-primary-default: #{$color-primary-525};
+  --color-border-primary-hover: #{$color-primary-675};
+
+  --color-border-success: #{$color-success-525};
+  --color-border-error: #{$color-error-525};
+  --color-border-warning: #{$color-warning-525};
+
+  // ==========================================================================
+  // Interactive States
+  // ==========================================================================
+
+  --color-hover: #{rgba($color-neutral-10, 0.05)};
+  --color-active: #{rgba($color-neutral-10, 0.1)};
+  --color-selected: #{$color-primary-50};
+  --color-focus: #{$color-primary-500};
+
+  // ==========================================================================
+  // Component Specific
+  // ==========================================================================
+
+  // Text field
+  --textfield-bg: #{$color-base-white};
+  --textfield-bg-hover: #{$color-neutral-96};
+  --textfield-bg-focus: #{$color-neutral-98};
+  --textfield-bg-disabled: #{$color-neutral-88};
+  --textfield-border: #{$color-neutral-90};
+  --textfield-border-hover: #{$color-neutral-82};
+  --textfield-border-focus: #{$color-primary-600};
+  --textfield-border-error: #{$color-error-525};
+
+  // Select
+  --select-bg: #{$color-base-white};
+  --select-bg-hover: #{$color-neutral-96};
+  --select-bg-selected: #{$color-primary-50};
+  --select-border: #{$color-neutral-86};
+
+  // Toggle
+  --toggle-bg-off: #{rgba($color-neutral-10, 0.1)};
+  --toggle-bg-on: #{$color-success-525};
+  --toggle-bg-on-alt: #{$color-primary-600};
+  --toggle-thumb: #{$color-base-white};
+
+  // Checkbox
+  --checkbox-bg: #{$color-base-white};
+  --checkbox-bg-checked: #{$color-primary-600};
+  --checkbox-border: #{$color-neutral-86};
+  --checkbox-border-checked: #{$color-primary-525};
+
+  // Slider
+  --slider-track: #{rgba($color-neutral-10, 0.1)};
+  --slider-fill: #{$color-primary-525};
+  --slider-thumb-bg: #{$color-base-white};
+  --slider-thumb-border: #{$color-neutral-90};
+
+  // Scrollbar
+  --scrollbar-thumb: #{rgba($color-neutral-20, 0.2)};
+  --scrollbar-thumb-hover: #{rgba($color-neutral-20, 0.1)};
+  --scrollbar-track: transparent;
+
+  // Sidebar
+  --sidebar-bg: #{$color-base-white};
+  --sidebar-border: #{$color-neutral-90};
+  --sidebar-item-hover: #{$color-neutral-94};
+  --sidebar-item-active: #{$color-primary-50};
+  --sidebar-item-active-hover: #{$color-primary-100};
+
+  // ==========================================================================
+  // Shadows
+  // ==========================================================================
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+// Default theme (light)
+:root {
+  @extend [data-theme='light'];
+}

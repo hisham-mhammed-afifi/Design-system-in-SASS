@@ -1,0 +1,408 @@
+// ==========================================================================
+// Buttons Component
+// ==========================================================================
+
+// ==========================================================================
+// Base Button Styles
+// ==========================================================================
+
+.btn {
+  @include button-reset;
+  @include transition(all);
+  @include flex-center;
+  gap: $spacing-xs;
+
+  display: inline-flex;
+  padding: $spacing-xs $spacing-md;
+  font-family: $font-family-primary;
+  font-weight: $font-weight-medium;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: $stroke-2xs solid transparent;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  user-select: none;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @include focus-visible;
+}
+
+// ==========================================================================
+// Button Sizes
+// ==========================================================================
+
+.btn-xs {
+  padding: $spacing-2xs $spacing-xs;
+  font-size: 0.75rem;
+  border-radius: $radius-xs;
+  gap: $spacing-2xs;
+}
+
+.btn-sm {
+  padding: $spacing-xs $spacing-sm;
+  font-size: 0.8125rem;
+  border-radius: $radius-xs;
+  gap: $spacing-2xs;
+}
+
+.btn-md {
+  padding: $spacing-xs $spacing-md;
+  font-size: 0.875rem;
+  border-radius: $radius-sm;
+  gap: $spacing-xs;
+}
+
+.btn-lg {
+  padding: $spacing-sm $spacing-xl;
+  font-size: 1rem;
+  border-radius: $radius-md;
+  gap: $spacing-sm;
+}
+
+.btn-xl {
+  padding: $spacing-md $spacing-2xl;
+  font-size: 1.125rem;
+  border-radius: $radius-md;
+  gap: $spacing-sm;
+}
+
+// ==========================================================================
+// Primary Button - Filled
+// ==========================================================================
+
+.btn-primary {
+  color: $color-neutral-98;
+  background-color: $color-primary-600;
+  border-color: $color-primary-600;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-700;
+    border-color: $color-primary-700;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-primary-600;
+    border-color: $color-primary-600;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Primary Button - Tint
+// ==========================================================================
+
+.btn-primary-tint {
+  color: $color-primary-700;
+  background-color: $color-primary-50;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-100;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-primary-25;
+    border-color: $color-primary-500;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Primary Button - Outline
+// ==========================================================================
+
+.btn-primary-outline {
+  color: $color-primary-700;
+  background-color: $color-base-white;
+  border-color: $color-primary-500;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-25;
+    border-color: $color-primary-500;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-primary-25;
+    border-color: $color-primary-500;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Secondary Button - Filled
+// ==========================================================================
+
+.btn-secondary {
+  color: $color-neutral-2;
+  background-color: $color-secondary-500;
+  border-color: $color-secondary-500;
+
+  &:hover:not(:disabled) {
+    background-color: $color-secondary-400;
+    border-color: $color-secondary-400;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-secondary-500;
+    border-color: $color-secondary-500;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Secondary Button - Tint
+// ==========================================================================
+
+.btn-secondary-tint {
+  color: $color-secondary-800;
+  background-color: $color-secondary-100;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background-color: $color-secondary-200;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-secondary-25;
+    border-color: $color-secondary-600;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Danger/Error Button - Filled
+// ==========================================================================
+
+.btn-danger,
+.btn-error {
+  color: $color-neutral-98;
+  background-color: $color-error-500;
+  border-color: $color-error-500;
+
+  &:hover:not(:disabled) {
+    background-color: $color-error-600;
+    border-color: $color-error-600;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-error-500;
+    border-color: $color-error-500;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Success Button - Filled
+// ==========================================================================
+
+.btn-success {
+  color: $color-neutral-98;
+  background-color: $color-success-500;
+  border-color: $color-success-500;
+
+  &:hover:not(:disabled) {
+    background-color: $color-success-600;
+    border-color: $color-success-600;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-success-500;
+    border-color: $color-success-500;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Warning Button - Filled
+// ==========================================================================
+
+.btn-warning {
+  color: $color-neutral-98;
+  background-color: $color-warning-500;
+  border-color: $color-warning-500;
+
+  &:hover:not(:disabled) {
+    background-color: $color-warning-400;
+    border-color: $color-warning-400;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-warning-500;
+    border-color: $color-warning-500;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+    background-color: $color-neutral-90;
+    border-color: $color-neutral-86;
+  }
+}
+
+// ==========================================================================
+// Neutral/Gray Button - Tint
+// ==========================================================================
+
+.btn-neutral,
+.btn-gray {
+  color: $color-neutral-2;
+  background-color: $color-neutral-98;
+  border-color: $color-neutral-90;
+
+  &:hover:not(:disabled) {
+    background-color: $color-neutral-94;
+    border-color: $color-neutral-86;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    background-color: $color-neutral-96;
+    border-color: $color-primary-500;
+  }
+
+  &:disabled {
+    color: $color-neutral-62;
+    background-color: $color-neutral-82;
+    border-color: $color-neutral-78;
+  }
+}
+
+// ==========================================================================
+// Link Button
+// ==========================================================================
+
+.btn-link {
+  color: $color-primary-700;
+  background-color: transparent;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+
+  &:hover:not(:disabled) {
+    color: $color-primary-500;
+    text-decoration: underline;
+  }
+
+  &:active:not(:disabled),
+  &:focus:not(:disabled) {
+    color: $color-primary-600;
+  }
+
+  &:disabled {
+    color: $color-neutral-76;
+  }
+}
+
+// ==========================================================================
+// Icon Only Button
+// ==========================================================================
+
+.btn-icon {
+  padding: $spacing-xs;
+  aspect-ratio: 1;
+
+  &.btn-xs {
+    padding: $spacing-2xs;
+  }
+
+  &.btn-sm {
+    padding: $spacing-xs;
+  }
+
+  &.btn-md {
+    padding: $spacing-sm;
+  }
+
+  &.btn-lg {
+    padding: $spacing-md;
+  }
+
+  &.btn-xl {
+    padding: $spacing-xl;
+  }
+}
+
+// ==========================================================================
+// Full Width Button
+// ==========================================================================
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+// ==========================================================================
+// Button Group
+// ==========================================================================
+
+.btn-group {
+  display: inline-flex;
+  gap: 0;
+
+  .btn {
+    border-radius: 0;
+
+    &:first-child {
+      border-top-left-radius: $radius-sm;
+      border-bottom-left-radius: $radius-sm;
+    }
+
+    &:last-child {
+      border-top-right-radius: $radius-sm;
+      border-bottom-right-radius: $radius-sm;
+    }
+
+    &:not(:last-child) {
+      border-right-width: 0;
+    }
+  }
+}

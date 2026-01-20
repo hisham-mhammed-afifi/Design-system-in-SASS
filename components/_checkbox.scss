@@ -1,0 +1,127 @@
+// ==========================================================================
+// Checkbox Component
+// ==========================================================================
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .checkbox__box {
+      background-color: $color-primary-600;
+      border-color: $color-primary-525;
+
+      &::after {
+        display: block;
+      }
+    }
+
+    &:focus-visible + .checkbox__box {
+      border-color: $color-primary-600;
+      outline: 2px solid $color-primary-500;
+      outline-offset: 2px;
+    }
+
+    &:disabled + .checkbox__box {
+      background-color: rgba($color-neutral-2, 0.05);
+      border-color: rgba($color-neutral-10, 0.1);
+      cursor: not-allowed;
+    }
+
+    &:disabled:checked + .checkbox__box {
+      background-color: rgba($color-neutral-10, 0.1);
+      border-color: rgba($color-neutral-10, 0.05);
+
+      &::after {
+        border-color: rgba($color-neutral-2, 0.2);
+      }
+    }
+  }
+
+  &__box {
+    @include transition(all);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background-color: $color-base-white;
+    border: $stroke-2xs solid $color-neutral-86;
+    border-radius: $radius-2xs;
+
+    &::after {
+      content: '';
+      display: none;
+      width: 5px;
+      height: 9px;
+      border: solid $color-base-white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    &:hover {
+      background-color: rgba($color-neutral-10, 0.05);
+      border-color: $color-neutral-82;
+    }
+  }
+
+  &__label {
+    margin-left: $spacing-xs;
+    font-size: 0.875rem;
+    color: $color-neutral-2;
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+
+    .checkbox__label {
+      color: $color-neutral-80;
+    }
+  }
+}
+
+// ==========================================================================
+// Checkbox Sizes
+// ==========================================================================
+
+.checkbox--sm {
+  .checkbox__box {
+    width: 16px;
+    height: 16px;
+
+    &::after {
+      width: 4px;
+      height: 7px;
+    }
+  }
+
+  .checkbox__label {
+    font-size: 0.8125rem;
+  }
+}
+
+.checkbox--lg {
+  .checkbox__box {
+    width: 20px;
+    height: 20px;
+
+    &::after {
+      width: 6px;
+      height: 10px;
+    }
+  }
+
+  .checkbox__label {
+    font-size: 1rem;
+  }
+}

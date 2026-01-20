@@ -1,0 +1,185 @@
+// ==========================================================================
+// Slider/Range Component
+// ==========================================================================
+
+.slider {
+  position: relative;
+  width: 100%;
+
+  &__input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+
+    // Track
+    &::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      background: rgba($color-neutral-10, 0.1);
+      border-radius: $radius-circular;
+    }
+
+    &::-moz-range-track {
+      width: 100%;
+      height: 6px;
+      background: rgba($color-neutral-10, 0.1);
+      border-radius: $radius-circular;
+    }
+
+    // Thumb
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      background-color: $color-base-white;
+      border: $stroke-2xs solid $color-neutral-90;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-top: -7px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: all $transition-fast;
+    }
+
+    &::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background-color: $color-base-white;
+      border: $stroke-2xs solid $color-neutral-90;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: all $transition-fast;
+    }
+
+    // Hover states
+    &:hover {
+      &::-webkit-slider-thumb {
+        border-color: $color-primary-450;
+      }
+
+      &::-moz-range-thumb {
+        border-color: $color-primary-450;
+      }
+    }
+
+    // Active states
+    &:active {
+      &::-webkit-slider-thumb {
+        background-color: $color-primary-50;
+        border-color: $color-primary-600;
+      }
+
+      &::-moz-range-thumb {
+        background-color: $color-primary-50;
+        border-color: $color-primary-600;
+      }
+    }
+
+    // Focus states
+    &:focus-visible {
+      outline: 2px solid $color-primary-500;
+      outline-offset: 2px;
+      border-radius: $radius-circular;
+    }
+
+    // Disabled states
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+
+      &::-webkit-slider-thumb {
+        cursor: not-allowed;
+      }
+
+      &::-moz-range-thumb {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // Progress fill (requires JavaScript for styling)
+  &__progress {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 6px;
+    background-color: $color-primary-525;
+    border-radius: $radius-circular;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__labels {
+    @include flex-between;
+    margin-top: $spacing-xs;
+    font-size: 0.75rem;
+    color: $color-neutral-40;
+  }
+}
+
+// ==========================================================================
+// Slider Sizes
+// ==========================================================================
+
+.slider--sm {
+  .slider__input {
+    height: 4px;
+
+    &::-webkit-slider-runnable-track {
+      height: 4px;
+    }
+
+    &::-moz-range-track {
+      height: 4px;
+    }
+
+    &::-webkit-slider-thumb {
+      width: 16px;
+      height: 16px;
+      margin-top: -6px;
+    }
+
+    &::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .slider__progress {
+    height: 4px;
+  }
+}
+
+.slider--lg {
+  .slider__input {
+    height: 8px;
+
+    &::-webkit-slider-runnable-track {
+      height: 8px;
+    }
+
+    &::-moz-range-track {
+      height: 8px;
+    }
+
+    &::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      margin-top: -8px;
+    }
+
+    &::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .slider__progress {
+    height: 8px;
+  }
+}
